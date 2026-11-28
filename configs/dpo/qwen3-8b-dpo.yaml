@@ -1,6 +1,6 @@
 # DPO on top of the SFT model. Run SFT first (with merge_after_training: true), then:
 #   python -m vietllm.train_dpo --config configs/dpo/qwen3-8b-dpo.yaml
-# Replace the example file with a real Vietnamese preference dataset (prompt / chosen / rejected).
+# The pairs come from: vietllm-drift (sample answers) then vietllm-prepare dpo (build pairs).
 
 model_name_or_path: outputs/qwen3-8b-qlora-bactrian/merged
 dtype: bfloat16
@@ -15,8 +15,8 @@ lora_dropout: 0.05
 lora_target_modules: all-linear
 
 datasets:
-  - path: data/examples/preference_vi.jsonl
-    format: preference
+  - path: outputs/data/dpo_drift_vi.jsonl
+    system_prompt: ""   # the pairs already hold the exact messages used for sampling
 eval_split_size: 0.05
 
 output_dir: outputs/qwen3-8b-dpo

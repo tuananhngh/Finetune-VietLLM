@@ -51,9 +51,10 @@ dependencies = [
     { name = "psutil" },
     { name = "pyyaml" },
     { name = "safetensors" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f5/b5/1d3ed029ac71d3f2961346829a268da923698e9fd63f218f78841f216bfd/accelerate-1.15.0.tar.gz", hash = "sha256:5654f8c5eaa0d4fa68b33e287a97765da6849bf6d51dcac874e73fbbddfb6134", size = 422615, upload-time = "2026-09-09T13:04:49.078Z" }
 wheels = [
@@ -249,12 +250,12 @@ name = "bitsandbytes"
 version = "0.50.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "packaging" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'linux') or (python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and sys_platform == 'linux') or (python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "packaging", marker = "sys_platform == 'linux' or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/55/bf/5290208ce1ecf0f2e6a916fc72a75f6e68021ecfd69e7014fc95998532eb/bitsandbytes-0.50.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:4311f52a880b341bada639e4edd1a3c8d786830c9c93cdde29eaa1f062c8f8e5", size = 123541, upload-time = "2026-08-27T00:10:48.726Z" },
@@ -421,7 +422,7 @@ resolution-markers = [
     "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
 ]
 dependencies = [
-    { name = "cuda-pathfinder", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "cuda-pathfinder", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/12/09/74e159fbe67b081cca842871addce6d2b493f9bb48ce85124f023eb5f1c9/cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:71c15ed97099a8ef416515d80ddd10770e0f6339234e16855a526d2896516631", size = 7434875, upload-time = "2026-11-05T12:05:50.666Z" },
@@ -506,40 +507,40 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cublas", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cufft", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cufile = [
     { name = "nvidia-cufile", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cublas", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cusolver", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'win32' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvtx", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (platform_machine == 'aarch64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (platform_machine == 'x86_64' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 
 [[package]]
@@ -627,28 +628,6 @@ wheels = [
 ]
 
 [[package]]
-name = "deepspeed"
-version = "0.20.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "einops", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "hjson", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "msgpack", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "ninja", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'linux') or (python_full_version < '3.12' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and sys_platform == 'linux') or (python_full_version >= '3.12' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "packaging", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "psutil", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "py-cpuinfo", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "pydantic", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "tqdm", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/0e/55/af1324e7c45295397ab75130e1450ccd3f0e582c81096359b911ecb961c0/deepspeed-0.20.0.tar.gz", hash = "sha256:67195f94b2bc63350f15f2da9126b489122261d2c858f34120f4aa33910bca7d", size = 2110396, upload-time = "2026-11-12T23:03:52.782Z" }
-
-[[package]]
 name = "defusedxml"
 version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -713,15 +692,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/31/35/b086faf9e1e9b7d9d84d94390388523fee34a82a03a52380f8af80b4e541/dynet38-2.2-cp313-cp313-musllinux_1_2_i686.whl", hash = "sha256:1d1c3ccb39eac6fa2a02410785d931a6fef27277a0dc3e6dbecfd1814495c413", size = 7218675, upload-time = "2025-05-03T17:26:50.814Z" },
     { url = "https://files.pythonhosted.org/packages/01/3e/60f4ad7b48d41925cb5af4468cd3310ce171789b977fecefb96e40da2e31/dynet38-2.2-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:4db01bb52f7a83e3f2dbb4155f6592a86ce94203f7c9c524e32b1680dfd8a38a", size = 7482831, upload-time = "2025-05-03T17:26:54.365Z" },
     { url = "https://files.pythonhosted.org/packages/5d/12/de2bf28637257739ce802b9221316777e207cb0355dbf91a0377d374decd/dynet38-2.2-cp313-cp313-win_amd64.whl", hash = "sha256:96109717ee604eb18df6951c3a89b889b1a70c2938f8dddcdc16d54b5800c239", size = 1299290, upload-time = "2025-12-29T12:14:45.826Z" },
-]
-
-[[package]]
-name = "einops"
-version = "0.8.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2c/77/850bef8d72ffb9219f0b1aac23fbc1bf7d038ee6ea666f331fa273031aa2/einops-0.8.2.tar.gz", hash = "sha256:609da665570e5e265e27283aab09e7f279ade90c4f01bcfca111f3d3e13f2827", size = 56261, upload-time = "2026-01-26T04:13:17.638Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl", hash = "sha256:54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193", size = 65638, upload-time = "2026-01-26T04:13:18.546Z" },
 ]
 
 [[package]]
@@ -954,15 +924,6 @@ wheels = [
 ]
 
 [[package]]
-name = "hjson"
-version = "3.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/82/e5/0b56d723a76ca67abadbf7fb71609fb0ea7e6926e94fcca6c65a85b36a0e/hjson-3.1.0.tar.gz", hash = "sha256:55af475a27cf83a7969c808399d7bccdec8fb836a07ddbd574587593b9cdcf75", size = 40541, upload-time = "2022-08-13T02:53:01.919Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/7f/13cd798d180af4bf4c0ceddeefba2b864a63c71645abc0308b768d67bb81/hjson-3.1.0-py3-none-any.whl", hash = "sha256:65713cdcf13214fb554eb8b4ef803419733f4f5e551047c9b711098ab7186b89", size = 54018, upload-time = "2022-08-13T02:52:59.899Z" },
-]
-
-[[package]]
 name = "httpcore"
 version = "1.0.9"
 source = { registry = "https://pypi.org/simple" }
@@ -1156,11 +1117,11 @@ name = "liger-kernel"
 version = "0.8.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "triton", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' or extra != 'extra-7-vietllm-cu126' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/3c/4e/98697a67e4e45f9faad58fe478e5f877137bf7a6ad1068179ff77e9efed6/liger_kernel-0.8.5.tar.gz", hash = "sha256:4e8f8f611a8ad735c37c989410d09820bb08881f131851a3967c34baa7889d66", size = 6832492, upload-time = "2026-10-21T00:35:33.161Z" }
 wheels = [
@@ -1197,9 +1158,10 @@ wheels = [
 hf = [
     { name = "accelerate" },
     { name = "peft" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "transformers" },
 ]
 multilingual = [
@@ -1390,48 +1352,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e0/47/dd32fa426cc72114383ac549964eecb20ecfd886d1e5ccf5340b55b02f57/mpmath-1.3.0.tar.gz", hash = "sha256:7a28eb2a9774d00c7bc92411c19a89209d5da7c4c9a9e227be8330a23a25b91f", size = 508106, upload-time = "2023-03-07T16:47:11.061Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl", hash = "sha256:a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c", size = 536198, upload-time = "2023-03-07T16:47:09.197Z" },
-]
-
-[[package]]
-name = "msgpack"
-version = "1.2.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz", hash = "sha256:475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c", size = 197764, upload-time = "2026-10-26T17:55:48.593Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/cb/a3bd4d234c0f2f7e646b9be259b801c5d6a35c97f93dded4f722e6b80acd/msgpack-1.2.4-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:1095b1ebcc8c9d3e70c51240b7160d8e9da66044e0a45c3ef8403d3a9ef0c5ad", size = 90935, upload-time = "2026-10-26T17:53:46.588Z" },
-    { url = "https://files.pythonhosted.org/packages/56/3c/fc87d06bdfc99b302f4379f0eb34bb8695b6ecd90b965652d0a3195d1acd/msgpack-1.2.4-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:a4b47ec7422bef149223786a87df80067ac65bfc7c0565e5cf1dfbdc40acee50", size = 90187, upload-time = "2026-10-26T17:53:48.151Z" },
-    { url = "https://files.pythonhosted.org/packages/05/a3/abebe12c1b589b7eeab60cb87dd5eb398fcf549bdafca8c30d8d73e48493/msgpack-1.2.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0c75cfda0d3ccb1f6abc20e0608ad6b226e11f317b5ac297721504d2509e2bd9", size = 466911, upload-time = "2026-10-26T17:53:49.536Z" },
-    { url = "https://files.pythonhosted.org/packages/03/41/ed5517a107628f6f7f3a1f46f19de3aca979bd1fc95861cb56ce0e4bcc02/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a45ceb5f199d5e388f28b550ba881096a3740d4bda10e661d77f59d9a2e8187a", size = 480247, upload-time = "2026-10-26T17:53:51.211Z" },
-    { url = "https://files.pythonhosted.org/packages/31/71/14c39858380e11408fcf75aeab1cda0afb253cd8f62a01fbe4ae1838b66f/msgpack-1.2.4-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:7ca62b31a873c70b73f367bb2c1efec1d143016642c5191405549578184ff6ff", size = 438298, upload-time = "2026-10-26T17:53:52.919Z" },
-    { url = "https://files.pythonhosted.org/packages/3b/73/ba40b91632e011851e1a397d53e0bd031848751902424a5b37c33f7de412/msgpack-1.2.4-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:f641971d3eec89ffca57fa36d151ad1cf1b6a214b47faca16cb165c7d45ef8be", size = 461600, upload-time = "2026-10-26T17:53:54.8Z" },
-    { url = "https://files.pythonhosted.org/packages/51/f0/c13ce7e7a7d8dabc1a48eecf61eb789084dbcc64374a7f19770eaf96f2c3/msgpack-1.2.4-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:b9eff629190a4b118549b654df32a56ed535351819f690d0c935d185500cc90b", size = 435020, upload-time = "2026-10-26T17:53:56.433Z" },
-    { url = "https://files.pythonhosted.org/packages/b4/d2/2a4e254f8ee5d5dd5019bd9f99164d79704788dbe16d9d6de77fda4e6727/msgpack-1.2.4-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:4e22c6571ab6ac9036da87d8a6fddb4baf86981844b480c0c60a4a4be417ee48", size = 479138, upload-time = "2026-10-26T17:53:57.918Z" },
-    { url = "https://files.pythonhosted.org/packages/70/b6/28f7eb3f38e3b6ea1f87f36c44cc25ab0eeb451147b5ff61637ce3d0b839/msgpack-1.2.4-cp311-cp311-win32.whl", hash = "sha256:5d7d4d2a5fc6a604f20c546ee1e8327bed1e9329be2417cef9af1f799f3e55e0", size = 67926, upload-time = "2026-10-26T17:53:59.172Z" },
-    { url = "https://files.pythonhosted.org/packages/b9/9e/67a97d5caa41bcbdbb4fae7bf5009b60222c72d0748364ac9e32de334a4e/msgpack-1.2.4-cp311-cp311-win_amd64.whl", hash = "sha256:9db832747bd05834530189e564a3fe31e2617547dc1f3a005f835eafc2b8e048", size = 76117, upload-time = "2026-10-26T17:54:00.403Z" },
-    { url = "https://files.pythonhosted.org/packages/32/43/890b028b2cdb6b75fd56bd9388466c9fea9f10a31ebb685c489c5cb32fa9/msgpack-1.2.4-cp311-cp311-win_arm64.whl", hash = "sha256:deb1730c4c0c1a8c975be2f43efea6ee4834d35031a39075f78917d0ba8b3c04", size = 72632, upload-time = "2026-10-26T17:54:01.798Z" },
-    { url = "https://files.pythonhosted.org/packages/27/fd/45f6cd13cefbb659a8e0128ea64d51b349571163fec3c9c20f99792dc42a/msgpack-1.2.4-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:90cba4996b18ec1201fcaabd01ec48ff4b9755416bcd52105ded2f89fe145c49", size = 91903, upload-time = "2026-10-26T17:54:03.097Z" },
-    { url = "https://files.pythonhosted.org/packages/7f/89/169c2a0b1ffeafe68a4f13d8d96b6ed1cd8d40d8262b3a6690851da7eda1/msgpack-1.2.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:112933726919f4239646cca9572e2c2fa5626358c670da8440aac09403100a48", size = 90573, upload-time = "2026-10-26T17:54:04.383Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/8e/272a384f2a001cfced1baab0a8abdd912d6281432670f4609d1aab718d7b/msgpack-1.2.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9ca1e78106675f2aed07dc37b842ce19be70010ab22c5c5c04688f0840d48539", size = 461057, upload-time = "2026-10-26T17:54:05.821Z" },
-    { url = "https://files.pythonhosted.org/packages/1e/d9/f59bd841fc2fd2b74dc50ce85860a6a25f58e588dd48946aeaf2862cf990/msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c4d5bbdbea8f5669b3a734d6c226772804fb120848f99cbe63a0ddee63b049c9", size = 475652, upload-time = "2026-10-26T17:54:07.414Z" },
-    { url = "https://files.pythonhosted.org/packages/00/03/afd000e1b1e28fd535dc8c7bc21ebb88923bc1964a2429fe660fb313ace3/msgpack-1.2.4-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:0d9ff7f3aaffd84010f1c501b05406a497584f5cab2f732eb9d89bf960e12f6f", size = 427082, upload-time = "2026-10-26T17:54:09.1Z" },
-    { url = "https://files.pythonhosted.org/packages/f7/7a/e2890b272883c496faad777324ddb70e9cc4a6c63731962a4a39a6a40f44/msgpack-1.2.4-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:aa10dc04c03408f31948ac1896a942141fd8d7a954b3612edac79f19663e4076", size = 451956, upload-time = "2026-10-26T17:54:10.476Z" },
-    { url = "https://files.pythonhosted.org/packages/c2/46/0c1b240b8a580af3e72139c33b018025440a1a42c2579e82e39b1195ee36/msgpack-1.2.4-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:472a25463678f2795143a7cb42e88a1b59cc2375e9881917e69a9323bde42114", size = 423833, upload-time = "2026-10-26T17:54:12.195Z" },
-    { url = "https://files.pythonhosted.org/packages/80/8e/851415b1a9264e6abf64d8a9617d856769d59e247fb9470106f133aedbae/msgpack-1.2.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:cbb8a677da3e845713925e9a203b8a120b1e9da9989836890ba4a4a187902701", size = 470951, upload-time = "2026-10-26T17:54:13.764Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/74/d75bf61aab9cb88b84f7d3a8eca8dd92e19a742b77ded300a1177e88d031/msgpack-1.2.4-cp312-cp312-win32.whl", hash = "sha256:2b0b7dff5beddc10f16ecea6b28c6b98014d1135d7015bd83adff5037f35848d", size = 68786, upload-time = "2026-10-26T17:54:15.049Z" },
-    { url = "https://files.pythonhosted.org/packages/81/c5/dd0e78eb04f9a0773a810d25ef2cd8f16bb941487567d0c63f814881133c/msgpack-1.2.4-cp312-cp312-win_amd64.whl", hash = "sha256:6e38b123681df22373d545520f54bbeddc4706d9235a1161061f12bd6648497d", size = 77272, upload-time = "2026-10-26T17:54:16.491Z" },
-    { url = "https://files.pythonhosted.org/packages/65/e7/b38f63ae82777c0077daa56c4b09af39d29dcb8927ab2ff59268094069c5/msgpack-1.2.4-cp312-cp312-win_arm64.whl", hash = "sha256:6795c588b210b2f13d62c8fcc23bf779b509b839ec5c197a7ab4f5191459e126", size = 71884, upload-time = "2026-10-26T17:54:17.995Z" },
-    { url = "https://files.pythonhosted.org/packages/2d/26/16eaad5fe6e199334fa5bd66070778665717c86e9a273525dc706ddb06a7/msgpack-1.2.4-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:fb811ac3d463a75013b234d2aae56b9f0bdb0105caf4dd2ee65305b6a8a6078d", size = 92057, upload-time = "2026-10-26T17:54:19.616Z" },
-    { url = "https://files.pythonhosted.org/packages/9c/b8/9660be6d120820bc05106f291e824c73d35f4ab77d927788ae67ea80889c/msgpack-1.2.4-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:36258fd0909e1bf26e94604439108846432abe4ffa9a23c9dc2f6f1c60f94b60", size = 90542, upload-time = "2026-10-26T17:54:20.965Z" },
-    { url = "https://files.pythonhosted.org/packages/6c/10/cd55a69fec29df26884b178dc4b1803442ec82abf929604aac619881917a/msgpack-1.2.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e9c5ba0f053a7e98f013f083c9d1b2dffb26cad8c897c533d8286e44ed24c669", size = 455798, upload-time = "2026-10-26T17:54:22.434Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/94/562e0733593a780c70b0b18994f30c205149f7f9f4efbe3e9b00b88612c5/msgpack-1.2.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7fabd415c41e62006c6641fcdf5b3e866f581c4e11c58328c0d0f69584b9577d", size = 469262, upload-time = "2026-10-26T17:54:24.043Z" },
-    { url = "https://files.pythonhosted.org/packages/bb/92/76d1a5c597e04e1d360b05573d150bdb4502f5a014e6e9cf089c9537c156/msgpack-1.2.4-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:7433d340de45003db3ed909a642c9469b598d175530f7a707cbaba64287d27ce", size = 420789, upload-time = "2026-10-26T17:54:25.587Z" },
-    { url = "https://files.pythonhosted.org/packages/8a/c6/b72b8d8022718380db459ced8ffbabc7570ad2d22c7f2fa659c872cb6734/msgpack-1.2.4-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:ccd6e4af5347eb9828147320449bcd30e3321f6397d4583ff16047485dd8be3d", size = 447068, upload-time = "2026-10-26T17:54:27.721Z" },
-    { url = "https://files.pythonhosted.org/packages/cb/dc/f378ef1def4aa135e70325c09e22457f3203ae2a390a192e892267906f33/msgpack-1.2.4-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:23d1459a1d0b4c9f6629df072d592eb74424b3ed3656b69af507bc9023cc027f", size = 418896, upload-time = "2026-10-26T17:54:29.325Z" },
-    { url = "https://files.pythonhosted.org/packages/62/93/a7e507378f43e91415cb6fda47e0ded0c9de1618a1f4ac4f2887912a92dd/msgpack-1.2.4-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:9e73761fe9fc55a4e9d2df8e8f59b0979231af4dbf80b8bf90cd64c74173d779", size = 465764, upload-time = "2026-10-26T17:54:30.719Z" },
-    { url = "https://files.pythonhosted.org/packages/60/76/7f39f49cbcdaa4aafe64b4941b2640772dbdc1cac3a9332f4c9ba6994da9/msgpack-1.2.4-cp313-cp313-pyemscripten_2025_0_wasm32.whl", hash = "sha256:d088d1f552e129859db830692268747aba0a1ee3e6e0fe6344dbb3aab1df9f6c", size = 53615, upload-time = "2026-10-26T17:54:32.213Z" },
-    { url = "https://files.pythonhosted.org/packages/67/9b/85b93350dbd7b52b358882f7f17a88a03664a7a59a359406e6315c162634/msgpack-1.2.4-cp313-cp313-win32.whl", hash = "sha256:892d4f17d7962bfd2c2928b0a47542bf2948f074a7c04721b73d4138b70481e4", size = 68724, upload-time = "2026-10-26T17:54:33.484Z" },
-    { url = "https://files.pythonhosted.org/packages/02/4a/a7e2778ce09a943c17b6f91c7acb2f9488357657c01f2cccb278297621c4/msgpack-1.2.4-cp313-cp313-win_amd64.whl", hash = "sha256:318d4e634d2b320be10decd9968ad1ae0be1d80cba23b5528c37b429eeb0e3e0", size = 77039, upload-time = "2026-10-26T17:54:35.016Z" },
-    { url = "https://files.pythonhosted.org/packages/64/16/9ff7495a9853e9d7de74965fdadce15017e7213ce564bb5dafc5403c9108/msgpack-1.2.4-cp313-cp313-win_arm64.whl", hash = "sha256:bec3e34749b90cfcf116149aad11295c720ff4a74a7d0a35abdb968a396c1524", size = 71873, upload-time = "2026-10-26T17:54:36.19Z" },
 ]
 
 [[package]]
@@ -1656,32 +1576,6 @@ wheels = [
 ]
 
 [[package]]
-name = "ninja"
-version = "1.13.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ac/92/410b7917d16ab54c04b05cc32b9284803671d91cf79d33be6009c28d4ea8/ninja-1.13.2.tar.gz", hash = "sha256:525bfa3fc88aa30a4467df270fd5be6f9fcae8061d54d4df74ea1dc5abd5a975", size = 243739, upload-time = "2026-08-30T15:49:51.897Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b5/b8/90a9518f2264637084d6199bc20c2f3fb97fefc4c474d277720150c3bd6d/ninja-1.13.2-py3-none-macosx_10_9_universal2.whl", hash = "sha256:fd82e26c0706ad4ab88e5fdd26f3fab0a987a90f810160f6c322e752c6af298b", size = 306611, upload-time = "2026-08-30T15:49:28.267Z" },
-    { url = "https://files.pythonhosted.org/packages/35/54/7368ce188625e39acc03ee362bb86cc9bfa6ad15e25c50889ae36e2889b3/ninja-1.13.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d775a5e43e9088f507a6250d57fcf5678eb31268c545feb5064ffeee33735622", size = 177180, upload-time = "2026-08-30T15:49:29.59Z" },
-    { url = "https://files.pythonhosted.org/packages/80/1a/0b5601ece2a5de97253e7c7c442b70315333955593c2b55616fd17f1706f/ninja-1.13.2-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:81d95081c0ad7c95f67bf682220361ed2a32659d7861b4766b03433c58f22516", size = 199485, upload-time = "2026-08-30T15:49:30.72Z" },
-    { url = "https://files.pythonhosted.org/packages/48/23/fcbe234a66966e35928c47b86336f92a7612db4781665f4e5f5fddef9630/ninja-1.13.2-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:227cbc3ae3e5e429692388103cae8c09451df086cd2d342dae0795af0d162547", size = 197676, upload-time = "2026-08-30T15:49:32.026Z" },
-    { url = "https://files.pythonhosted.org/packages/24/eb/a6ca97ef0ff7bb8bdcb395ec65a716e65d7c1f40896c3afe0090bb3e1535/ninja-1.13.2-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:1684c60d031c54c1d049541b64243c0c567dca5463dbd77682a8901780af293d", size = 187980, upload-time = "2026-08-30T15:49:33.372Z" },
-    { url = "https://files.pythonhosted.org/packages/6e/53/ebfed7b689c338dd8ebeec9c0730c8d56821292f14e2536e5f3ef1a05744/ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c", size = 183365, upload-time = "2026-08-30T15:49:34.53Z" },
-    { url = "https://files.pythonhosted.org/packages/c7/d6/dcf06d7ab44ade992ae5aa1228feff317684b463a1bd47e8642b30ac922e/ninja-1.13.2-py3-none-manylinux_2_28_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:aa3d2ae5706a2c4d1e93edc951d1c6cbb45107413c404f8fde1741239efbc9a0", size = 155089, upload-time = "2026-08-30T15:49:35.72Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/6b/6513c09c33382b17c05b4349b8e81437b18680d0d7ec6fb8f7edc29adda1/ninja-1.13.2-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:919572cbc3f233261ecd41fe1f3efc9d44aa02464a4588867e06a8b4f6f416ea", size = 152149, upload-time = "2026-08-30T15:49:36.971Z" },
-    { url = "https://files.pythonhosted.org/packages/4d/70/d59fa4261f5ce586f43d8716de1da33d813afc116f0bf9173bf4cdbfdb2a/ninja-1.13.2-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:0e083700470c02ca154a855ae6d692d03564f5064cae52e113896f9ccc078418", size = 525392, upload-time = "2026-08-30T15:49:38.136Z" },
-    { url = "https://files.pythonhosted.org/packages/37/04/c8c2dc5b2f5fee79a1691d490256b178b7e1af97d56769117422ae8a23cc/ninja-1.13.2-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:59d71c3e15b6b6f3d903eb0c27285544e0747ca59925ada7037bb1af781ad4b3", size = 466268, upload-time = "2026-08-30T15:49:39.479Z" },
-    { url = "https://files.pythonhosted.org/packages/f3/6d/fce288647e53e96e0f0929a3c5b23986aae1b7101ea8889a3090237c5d13/ninja-1.13.2-py3-none-musllinux_1_2_i686.whl", hash = "sha256:f90f84affc441e219f15fe52532806c1c9dbd22fb66c3addddce88a3deaabab7", size = 605088, upload-time = "2026-08-30T15:49:40.826Z" },
-    { url = "https://files.pythonhosted.org/packages/10/a2/d8eedd25d0ae80b9e874aea362013e67416877c8f732eb4d5e7c971fdb9c/ninja-1.13.2-py3-none-musllinux_1_2_ppc64le.whl", hash = "sha256:b2f687437fac460b27b7eadc99039b1163016fb4ba7276e2782a192d9f24ee0e", size = 610806, upload-time = "2026-08-30T15:49:42.168Z" },
-    { url = "https://files.pythonhosted.org/packages/14/0f/696d96821fad1b5767fd311c1569dde8881a57412369bfe7b11bcbfde036/ninja-1.13.2-py3-none-musllinux_1_2_riscv64.whl", hash = "sha256:09de9ab04f7352f51570c73fd4913acb1e6c24be0a72cd8b80243d4d3ed04925", size = 533978, upload-time = "2026-08-30T15:49:43.451Z" },
-    { url = "https://files.pythonhosted.org/packages/5d/69/28844ca579156776a202217a7cd66f60d06a0710a935e879bb89ce396ecc/ninja-1.13.2-py3-none-musllinux_1_2_s390x.whl", hash = "sha256:6a87bf42b123abe2f37737300185f0a303a891899da85d73a3613ee80547e578", size = 653822, upload-time = "2026-08-30T15:49:44.724Z" },
-    { url = "https://files.pythonhosted.org/packages/f5/5f/c511f2952f94ab2966d60edd9c34e744ea32f2724b1184b62270bde55b3a/ninja-1.13.2-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:915bd482c4be41c75120fd67a22e0bb3f0fbb3bbc5f95b89787deadd59e27ef2", size = 544460, upload-time = "2026-08-30T15:49:46.29Z" },
-    { url = "https://files.pythonhosted.org/packages/79/e7/fb0e828e89ac77ef77183a0834f17c4108e66088732fed86a3cc3c776a7a/ninja-1.13.2-py3-none-win32.whl", hash = "sha256:792cadbb9decfd1f776d4d0a6930feb46d08302eb57c176bcf26b09de5748e9f", size = 270319, upload-time = "2026-08-30T15:49:47.942Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/dd/3766b5f4d32e8a9b97d195496b0b01fbbe2e1a41669dab0cd6492a6ce199/ninja-1.13.2-py3-none-win_amd64.whl", hash = "sha256:1293f4078278b70d0ee4b6cc8f3a9e030656c9b2f59909970343c4fe76070118", size = 311798, upload-time = "2026-08-30T15:49:49.351Z" },
-    { url = "https://files.pythonhosted.org/packages/b7/8d/59a31fa508070d042571d9d226b541a21000756817313f397da22287ad34/ninja-1.13.2-py3-none-win_arm64.whl", hash = "sha256:1db9852e528efa7702f5123969f86678663e46d57ff28ab13f5fd84d64a85fb1", size = 290620, upload-time = "2026-08-30T15:49:50.639Z" },
-]
-
-[[package]]
 name = "nltk"
 version = "3.10.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1816,7 +1710,7 @@ name = "nvidia-cublas"
 version = "13.4.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d0/a0/5cd9d4b08a8320f7ca150ee0d66c97e98092922e338336cb4b62da7500c3/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4eb1472bf92b741e7cf24da7978dde251b58ddec2092d9f6a04f3623eb4e9a15", size = 513048232, upload-time = "2026-07-16T09:45:07.751Z" },
@@ -1927,7 +1821,7 @@ name = "nvidia-cudnn-cu13"
 version = "9.26.0.51"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/1c/01e1dd3dec6ffe0baaff7e722b8946d867353d05a01301f128f1730fde0b/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8e5b4f5eccff721416f70ecf4353172fc4d5cdd8ca869fe6f983a4a5b0147b20", size = 595329497, upload-time = "2026-09-10T16:45:39.945Z" },
@@ -1940,7 +1834,7 @@ name = "nvidia-cufft"
 version = "12.2.0.57"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
@@ -1998,9 +1892,9 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-cusparse", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "nvidia-nvjitlink", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cusparse", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
@@ -2030,7 +1924,7 @@ name = "nvidia-cusparse"
 version = "12.7.10.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
@@ -2126,7 +2020,7 @@ name = "nvidia-nvshmem-cu13"
 version = "3.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/11/1767ef120299972822a43aceffbc81ac813aad2089d817e36e4e12aa4c9c/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0e748308b9e0a8a8d81859353f3e6c98fbe85a85f652a915a2ba60149a0bd124", size = 135174619, upload-time = "2026-07-17T19:24:15.404Z" },
@@ -2346,9 +2240,10 @@ dependencies = [
     { name = "psutil" },
     { name = "pyyaml" },
     { name = "safetensors" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "tqdm" },
     { name = "transformers" },
 ]
@@ -2527,15 +2422,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/04/78/0acd37ca84ce3ddffaa92ef0f571e073faa6d8ff1f0559ab1272188ea2be/psutil-7.2.2-cp36-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:b58fabe35e80b264a4e3bb23e6b96f9e45a3df7fb7eed419ac0e5947c61e47cc", size = 148266, upload-time = "2026-01-28T18:15:31.597Z" },
     { url = "https://files.pythonhosted.org/packages/b4/90/e2159492b5426be0c1fef7acba807a03511f97c5f86b3caeda6ad92351a7/psutil-7.2.2-cp37-abi3-win_amd64.whl", hash = "sha256:eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988", size = 137737, upload-time = "2026-01-28T18:15:33.849Z" },
     { url = "https://files.pythonhosted.org/packages/8c/c7/7bb2e321574b10df20cbde462a94e2b71d05f9bbda251ef27d104668306a/psutil-7.2.2-cp37-abi3-win_arm64.whl", hash = "sha256:8c233660f575a5a89e6d4cb65d9f938126312bca76d8fe087b947b3a1aaac9ee", size = 134617, upload-time = "2026-01-28T18:15:36.514Z" },
-]
-
-[[package]]
-name = "py-cpuinfo"
-version = "9.0.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/37/a8/d832f7293ebb21690860d2e01d8115e5ff6f2ae8bbdc953f0eb0fa4bd2c7/py-cpuinfo-9.0.0.tar.gz", hash = "sha256:3cdbbf3fac90dc6f118bfd64384f309edeadd902d7c8fb17f02ffa1fc3f49690", size = 104716, upload-time = "2022-10-25T20:38:06.303Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/a9/023730ba63db1e494a271cb018dcd361bd2c917ba7004c3e49d5daf795a2/py_cpuinfo-9.0.0-py3-none-any.whl", hash = "sha256:859625bc251f64e21f077d099d4162689c762b5d6a4c3c97553d56241c9674d5", size = 22335, upload-time = "2022-10-25T20:38:27.636Z" },
 ]
 
 [[package]]
@@ -3229,11 +3115,9 @@ wheels = [
 
 [[package]]
 name = "torch"
-version = "2.14.1+cu126"
-source = { registry = "https://download.pytorch.org/whl/cu126" }
+version = "2.14.1"
+source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'linux'",
-    "python_full_version < '3.12' and sys_platform == 'linux'",
     "python_full_version >= '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'",
@@ -3242,22 +3126,55 @@ resolution-markers = [
     "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'",
 ]
 dependencies = [
+    { name = "filelock", marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "fsspec", marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "jinja2", marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (python_full_version >= '3.12' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (python_full_version < '3.12' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "setuptools", marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "sympy", marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "typing-extensions", marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5d/9b/fd1cd143a7bda5abc1fc352ed7b431f6f52aa3c454293211a33656db2cb5/torch-2.14.1-cp311-cp311-macosx_14_0_arm64.whl", hash = "sha256:b6074b130fd26bc50f5d171f07dfed70db22dd0c354ab34767729249f9e0f042", size = 127281154, upload-time = "2026-09-30T17:43:58.328Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/0e/21281ff4015779255229f487f4481c5bfba53b8c83e01eaa4a8a8f1180c9/torch-2.14.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:ef1276fd07adb8d463ac402a24ea7482e45c9a42df8ebdac211aa757779200ba", size = 453982557, upload-time = "2026-09-30T17:44:52.656Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/4f/7af6fbada912b3023cc79b6ab30f89234b258a9a373880ea52ed914a2ae9/torch-2.14.1-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:305a61f61f35f128579f299c5bd33d475f6a01c6307336139632e30856c4854d", size = 554581699, upload-time = "2026-09-30T17:49:10.777Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/54/4e0a71376b2fb15aaf65ed9e6a4c8043d36f554338c6daabc63059a5e157/torch-2.14.1-cp311-cp311-win_amd64.whl", hash = "sha256:0bd2fb0c4098856bc5af59fe5988bf38bdbcdb6550b44273c12ae425cb8ec17e", size = 124096268, upload-time = "2026-09-30T17:44:04.362Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/3c/379349820e9a6e713826de3d0b88f07728541bdcabe2a3afd128871cdc4b/torch-2.14.1-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:420dbf314c180ee4b86e9bc00aee5746a7d6e5bacdd7df925af671ed393f0b2e", size = 127307099, upload-time = "2026-09-30T17:44:10.421Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/3e/474930ab971e306957ec763b7df695d659179e15ccab9e7073d47ae14ce8/torch-2.14.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:0b13acde294b401509830d85a8906cbf2fc97425a12a66cce1d9fa13c5106a2a", size = 453998918, upload-time = "2026-09-30T17:52:45.134Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/fd/c470857d0dfc5d4c94430658b3eed60fd5292b0bf596a8aae7b9fd66d674/torch-2.14.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:23011fe29a99b591eabb3a31a25080c62e2c2f0690a3c798744e5489dae50451", size = 554618695, upload-time = "2026-09-30T17:53:06.8Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/1a/b9648b0d228e513f69f8453ec3f90a8d436d78ff6d85a2773e539f0c07cf/torch-2.14.1-cp312-cp312-win_amd64.whl", hash = "sha256:38bee9f2a2ccfc6898172a5075e4ba52522fbe143eeb099674fc67ab390e858d", size = 124113906, upload-time = "2026-09-30T17:52:21.377Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/11/faaca4f8541c45127b7e0d6bb141221fe944c8466d89986b8466c6c195f9/torch-2.14.1-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:dbe359d705f4d67236743794c296c6dee93a922fd8117eff8c3e880d7d0fb2b9", size = 127315286, upload-time = "2026-09-30T17:52:27.43Z" },
+    { url = "https://files.pythonhosted.org/packages/60/1f/0330275c705b846882531c64e80d32b13fb572eeb9b995e87e84154b0712/torch-2.14.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:6d530bd11479fb574567af3a1f384af9a77bf5bb9550cde8080b356ca7220d5a", size = 453999200, upload-time = "2026-09-30T17:53:21.716Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/cc/bb579ac0c80e077c58204e43b37a254b74dea5873635100bea25789a55d4/torch-2.14.1-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:c8f71aabc67bcbfc9373dc131537a5968d04edce73e88add21354a7cd0a76985", size = 554618164, upload-time = "2026-09-30T17:53:42.73Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/4b/32c00cacbe682a4c08d9c6c3e7a7116c912184cc7155f06c64f545db97d1/torch-2.14.1-cp313-cp313-win_amd64.whl", hash = "sha256:711713391d26a1ce5e9fbc6c996d954a8c12e8825374cc77b809a6af29539b8c", size = 124113754, upload-time = "2026-09-30T17:52:33.474Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.14.1+cu126"
+source = { registry = "https://download.pytorch.org/whl/cu126" }
+resolution-markers = [
+    "python_full_version >= '3.12' and sys_platform == 'linux'",
+    "python_full_version < '3.12' and sys_platform == 'linux'",
+]
+dependencies = [
     { name = "cuda-bindings", version = "12.9.10", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "cuda-toolkit", version = "12.6.3", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "filelock", marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "fsspec", marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "jinja2", marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "filelock", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "fsspec", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "jinja2", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (python_full_version >= '3.12' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (python_full_version < '3.12' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-cudnn-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-cusparselt-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nccl-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nvshmem-cu12", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "setuptools", marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "sympy", marker = "extra == 'extra-7-vietllm-cu126'" },
+    { name = "setuptools", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "sympy", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "triton", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "typing-extensions", marker = "extra == 'extra-7-vietllm-cu126'" },
+    { name = "typing-extensions", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:4e3d23d194dac91c6a1f6f55c77b9171007908ede0ea3ae87b9ea64994e6a548", upload-time = "2026-09-30T19:54:24Z" },
@@ -3276,29 +3193,35 @@ name = "torch"
 version = "2.15.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132'",
+    "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132'",
+    "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132'",
+    "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132'",
+    "python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132'",
+    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132'",
+    "python_full_version >= '3.12' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
+    "python_full_version >= '3.12' and sys_platform == 'emscripten' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
+    "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
+    "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
+    "python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
+    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132'",
 ]
 dependencies = [
     { name = "cuda-bindings", version = "13.5.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "cuda-toolkit", version = "13.2.2", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "filelock", marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "fsspec", marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "jinja2", marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "filelock", marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "fsspec", marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "jinja2", marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (python_full_version < '3.12' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (python_full_version >= '3.12' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "setuptools", marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "sympy", marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "setuptools", marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "sympy", marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
     { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "typing-extensions", marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "typing-extensions", marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2d/a5/fa947e2bbb072933f8c0ad5e02bd11126bcfc2b624fe234ac29a7b63600c/torch-2.15.0-cp311-cp311-macosx_14_0_arm64.whl", hash = "sha256:e808b63d616a43b326e1a5677d45a2e5babe7a8ce27edb03ddb48e7dd9b6d663", size = 138527954, upload-time = "2026-10-28T15:16:30.29Z" },
@@ -3322,29 +3245,23 @@ source = { registry = "https://download.pytorch.org/whl/cu132" }
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'linux'",
     "python_full_version < '3.12' and sys_platform == 'linux'",
-    "python_full_version >= '3.12' and sys_platform == 'win32'",
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'",
 ]
 dependencies = [
     { name = "cuda-bindings", version = "13.5.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "cuda-toolkit", version = "13.2.2", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "filelock", marker = "extra == 'extra-7-vietllm-cu132'" },
-    { name = "fsspec", marker = "extra == 'extra-7-vietllm-cu132'" },
-    { name = "jinja2", marker = "extra == 'extra-7-vietllm-cu132'" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "filelock", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "fsspec", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "jinja2", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (python_full_version >= '3.12' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (python_full_version < '3.12' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "setuptools", marker = "extra == 'extra-7-vietllm-cu132'" },
-    { name = "sympy", marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "setuptools", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "sympy", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
-    { name = "typing-extensions", marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "typing-extensions", marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:eab225d21ae03c21981417fedbfda1cd3e73bf3ea51bd24fb187b77f5bf8fb28", upload-time = "2026-10-28T13:20:51Z" },
@@ -3441,9 +3358,10 @@ dependencies = [
     { name = "psutil" },
     { name = "pyarrow" },
     { name = "pyyaml" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "transformers" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/65/fd/9b863dfe842df5a489c5c475674e00c57fc405e7df318fcd3d81530fbcc9/trl-1.18.0.tar.gz", hash = "sha256:68dc10a3bcb6bb1fc336e6926752b36ef2943ab049d75a52f12bb83650c25126", size = 840052, upload-time = "2026-11-13T15:20:02.779Z" }
@@ -3548,22 +3466,22 @@ dependencies = [
     { name = "peft" },
     { name = "pyyaml" },
     { name = "rich" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'extra-7-vietllm-cu126'" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-7-vietllm-cu132'" },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra != 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132') or (extra != 'extra-7-vietllm-cu126' and extra != 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
     { name = "transformers" },
     { name = "trl" },
 ]
 
 [package.optional-dependencies]
 cu126 = [
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" } },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu126') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 cu132 = [
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" } },
-]
-deepspeed = [
-    { name = "deepspeed", marker = "sys_platform == 'linux' or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
+    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "(sys_platform == 'linux' and extra == 'extra-7-vietllm-cu132') or (extra == 'extra-7-vietllm-cu126' and extra == 'extra-7-vietllm-cu132')" },
 ]
 eval = [
     { name = "lm-eval", extra = ["hf", "multilingual"] },
@@ -3585,7 +3503,6 @@ requires-dist = [
     { name = "accelerate", specifier = ">=1.15" },
     { name = "bitsandbytes", marker = "sys_platform == 'linux'", specifier = ">=0.50" },
     { name = "datasets", specifier = ">=5.0" },
-    { name = "deepspeed", marker = "sys_platform == 'linux' and extra == 'deepspeed'", specifier = ">=0.20" },
     { name = "hf-transfer", specifier = ">=0.1.9" },
     { name = "huggingface-hub", specifier = ">=2.0" },
     { name = "liger-kernel", marker = "sys_platform == 'linux'", specifier = ">=0.8" },
@@ -3603,7 +3520,7 @@ requires-dist = [
     { name = "trl", specifier = ">=1.18,<2" },
     { name = "wandb", marker = "extra == 'tracking'", specifier = ">=0.31" },
 ]
-provides-extras = ["tracking", "deepspeed", "eval", "cu126", "cu132"]
+provides-extras = ["tracking", "eval", "cu126", "cu132"]
 
 [package.metadata.requires-dev]
 dev = [

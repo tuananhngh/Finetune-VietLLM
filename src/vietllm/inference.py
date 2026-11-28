@@ -4,7 +4,7 @@
     vietllm-chat --model outputs/qwen3-8b-bactrian/merged      # merged model
     vietllm-chat --model Qwen/Qwen3-8B --prompt "Thủ đô của Việt Nam là gì?"
 
-For high-throughput serving use vLLM instead (see scripts/serve_vllm.sh).
+Without --prompt, it starts an interactive chat.
 """
 
 from __future__ import annotations

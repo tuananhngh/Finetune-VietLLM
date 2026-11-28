@@ -1,9 +1,13 @@
-"""Load heterogeneous Vietnamese datasets and normalise them to TRL's conversational formats.
+"""Load the training JSONL files and turn them into TRL's conversational formats.
 
-Every source row becomes either
+Input rows (create them with ``vietllm-prepare``):
 
 * SFT  -> ``{"messages": [{"role": ..., "content": ...}, ...]}``
-          or ``{"prompt": [...], "completion": [{"role": "assistant", ...}]}``
+* DPO  -> ``{"prompt": ..., "chosen": ..., "rejected": ...}`` as strings or as message lists
+
+Output rows:
+
+* SFT  -> ``{"messages": [...]}``
 * DPO  -> ``{"prompt": [...], "chosen": [{"role": "assistant", ...}], "rejected": [...]}``
 """
 
@@ -13,7 +17,7 @@ import hashlib
 import json
 import logging
 import unicodedata
-from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from datasets import Dataset, concatenate_datasets, load_dataset
@@ -24,16 +28,6 @@ logger = logging.getLogger(__name__)
 
 Message = dict[str, str]
 
-_SHAREGPT_ROLES = {
-    "human": "user",
-    "user": "user",
-    "gpt": "assistant",
-    "assistant": "assistant",
-    "bot": "assistant",
-    "chatgpt": "assistant",
-    "system": "system",
-}
-
 
 def normalize_text(text: Any) -> str:
     """NFC-normalise Vietnamese text (mixed NFC/NFD diacritics are common in scraped data)."""
@@ -43,49 +37,12 @@ def normalize_text(text: Any) -> str:
 
 
 # --------------------------------------------------------------------------------------------------
-# Row formatters: raw row -> list of messages (SFT) or preference triple (DPO)
+# Row formatters
 # --------------------------------------------------------------------------------------------------
-
-
-def from_alpaca(row: dict[str, Any]) -> list[Message]:
-    instruction = normalize_text(row.get("instruction"))
-    extra = normalize_text(row.get("input"))
-    user = f"{instruction}\n\n{extra}" if extra else instruction
-    return [
-        {"role": "user", "content": user},
-        {"role": "assistant", "content": normalize_text(row["output"])},
-    ]
-
-
-def from_sharegpt(row: dict[str, Any]) -> list[Message]:
-    messages = []
-    for turn in row["conversations"]:
-        role = _SHAREGPT_ROLES.get(str(turn.get("from", turn.get("role", ""))).lower())
-        if role is None:
-            raise ValueError(f"Unknown ShareGPT role in turn: {turn}")
-        messages.append({"role": role, "content": normalize_text(turn.get("value", turn.get("content")))})
-    return messages
 
 
 def from_messages(row: dict[str, Any]) -> list[Message]:
     return [{"role": m["role"], "content": normalize_text(m["content"])} for m in row["messages"]]
-
-
-def from_prompt_response(row: dict[str, Any]) -> list[Message]:
-    prompt = row.get("prompt", row.get("question"))
-    response = row.get("response", row.get("answer", row.get("completion")))
-    return [
-        {"role": "user", "content": normalize_text(prompt)},
-        {"role": "assistant", "content": normalize_text(response)},
-    ]
-
-
-SFT_FORMATTERS: dict[str, Callable[[dict[str, Any]], list[Message]]] = {
-    "alpaca": from_alpaca,
-    "sharegpt": from_sharegpt,
-    "messages": from_messages,
-    "prompt_response": from_prompt_response,
-}
 
 
 def _as_messages(value: Any, default_role: str) -> list[Message]:
@@ -103,21 +60,6 @@ def from_preference(row: dict[str, Any]) -> dict[str, list[Message]]:
     if len(chosen) > 1 and chosen[: len(prompt)] == prompt:
         chosen, rejected = chosen[len(prompt) :], rejected[len(prompt) :]
     return {"prompt": prompt, "chosen": chosen, "rejected": rejected}
-
-
-def detect_format(column_names: list[str]) -> str:
-    cols = set(column_names)
-    if {"prompt", "chosen", "rejected"} <= cols:
-        return "preference"
-    if "messages" in cols:
-        return "messages"
-    if "conversations" in cols:
-        return "sharegpt"
-    if {"instruction", "output"} <= cols:
-        return "alpaca"
-    if cols & {"prompt", "question"} and cols & {"response", "answer", "completion"}:
-        return "prompt_response"
-    raise ValueError(f"Cannot detect dataset format from columns {sorted(cols)}; set `format` explicitly.")
 
 
 # --------------------------------------------------------------------------------------------------
@@ -138,10 +80,6 @@ def is_valid_conversation(messages: list[Message], min_response_chars: int) -> b
     if any(m["role"] not in {"user", "assistant", "tool"} for m in non_system):
         return False
     return all(len(m["content"]) >= min_response_chars for m in non_system if m["role"] == "assistant")
-
-
-def to_prompt_completion(messages: list[Message]) -> dict[str, list[Message]]:
-    return {"prompt": messages[:-1], "completion": messages[-1:]}
 
 
 def _fingerprint(example: dict[str, Any]) -> str:
@@ -166,25 +104,16 @@ def deduplicate(dataset: Dataset) -> Dataset:
 # --------------------------------------------------------------------------------------------------
 
 
+def check_local_file(spec: DatasetSpec) -> None:
+    if not isinstance(spec.data_files, str) or "://" in spec.data_files:
+        return
+    if not Path(spec.data_files).exists():
+        raise FileNotFoundError(f"{spec.data_files} does not exist. Create it first with `vietllm-prepare`.")
+
+
 def load_raw(spec: DatasetSpec, seed: int) -> Dataset:
-    try:
-        ds = load_dataset(
-            spec.path,
-            name=spec.name,
-            split=spec.split,
-            data_files=spec.data_files,
-            revision=spec.revision,
-        )
-    except RuntimeError as err:
-        if "Dataset scripts are no longer supported" not in str(err):
-            raise
-        raise RuntimeError(
-            f"{spec.path} uses a loading script, which `datasets` no longer runs. Load its data files "
-            f"directly instead, e.g. `path: json` + `data_files: hf://datasets/{spec.path}/<file>`, or use "
-            "the Hub's parquet conversion with `revision: refs/convert/parquet`."
-        ) from err
-    if spec.columns:
-        ds = ds.rename_columns({k: v for k, v in spec.columns.items() if k in ds.column_names})
+    check_local_file(spec)
+    ds = load_dataset(spec.path, split=spec.split, data_files=spec.data_files)
     if spec.max_samples is not None and spec.max_samples < len(ds):
         ds = ds.shuffle(seed=seed).select(range(spec.max_samples))
     return ds
@@ -193,14 +122,12 @@ def load_raw(spec: DatasetSpec, seed: int) -> Dataset:
 def format_sft_dataset(
     ds: Dataset, spec: DatasetSpec, data_args: DataArguments, num_proc: int | None
 ) -> Dataset:
-    fmt = spec.format if spec.format != "auto" else detect_format(ds.column_names)
-    if fmt not in SFT_FORMATTERS:
-        raise ValueError(f"Dataset {spec.path} has format {fmt!r}, which cannot be used for SFT")
-    formatter = SFT_FORMATTERS[fmt]
+    if "messages" not in ds.column_names:
+        raise ValueError(f"SFT dataset {spec.data_files or spec.path} needs a 'messages' column")
     system_prompt = spec.system_prompt if spec.system_prompt is not None else data_args.system_prompt
 
     def _map(row: dict[str, Any]) -> dict[str, Any]:
-        return {"messages": add_system_prompt(formatter(row), system_prompt)}
+        return {"messages": add_system_prompt(from_messages(row), system_prompt)}
 
     ds = ds.map(_map, remove_columns=ds.column_names, num_proc=num_proc, desc=f"format {spec.path}")
     return ds.filter(
@@ -213,9 +140,8 @@ def format_sft_dataset(
 def format_preference_dataset(
     ds: Dataset, spec: DatasetSpec, data_args: DataArguments, num_proc: int | None
 ) -> Dataset:
-    fmt = spec.format if spec.format != "auto" else detect_format(ds.column_names)
-    if fmt != "preference":
-        raise ValueError(f"Dataset {spec.path} has format {fmt!r}; DPO needs prompt/chosen/rejected columns")
+    if not {"prompt", "chosen", "rejected"} <= set(ds.column_names):
+        raise ValueError(f"DPO dataset {spec.data_files or spec.path} needs prompt/chosen/rejected columns")
     system_prompt = spec.system_prompt if spec.system_prompt is not None else data_args.system_prompt
 
     def _map(row: dict[str, Any]) -> dict[str, Any]:
@@ -233,7 +159,7 @@ def format_preference_dataset(
 def build_datasets(
     specs: list[DatasetSpec], data_args: DataArguments, seed: int, task: str = "sft"
 ) -> tuple[Dataset, Dataset | None]:
-    """Load, format, mix, deduplicate and split. ``task`` is ``"sft"`` or ``"dpo"``."""
+    """Load, format, concatenate, deduplicate and split. ``task`` is ``"sft"`` or ``"dpo"``."""
     if not specs:
         raise ValueError("No datasets configured: add a `datasets:` list to your YAML config.")
     num_proc = data_args.preprocessing_num_workers
@@ -244,18 +170,12 @@ def build_datasets(
             part = format_sft_dataset(raw, spec, data_args, num_proc)
         else:
             part = format_preference_dataset(raw, spec, data_args, num_proc)
-        logger.info("Loaded %s (%s/%s): %d rows", spec.path, spec.name, spec.split, len(part))
+        logger.info("Loaded %s: %d rows", spec.data_files or spec.path, len(part))
         parts.append(part)
 
     mixture = concatenate_datasets(parts).shuffle(seed=seed)
     if data_args.deduplicate:
         mixture = deduplicate(mixture)
-    if task == "sft" and data_args.conversation_format == "prompt_completion":
-        mixture = mixture.map(
-            lambda r: to_prompt_completion(r["messages"]), remove_columns=["messages"], num_proc=num_proc
-        )
-    elif task == "sft" and data_args.conversation_format != "messages":
-        raise ValueError("conversation_format must be 'messages' or 'prompt_completion'")
 
     if data_args.eval_split_size <= 0 or len(mixture) < 10:
         return mixture, None

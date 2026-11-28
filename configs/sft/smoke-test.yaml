@@ -9,10 +9,6 @@ lora_target_modules: all-linear
 
 datasets:
   - path: data/examples/sft_vi.jsonl
-    format: messages
-  - path: data/examples/alpaca_vi.jsonl
-    format: alpaca
-conversation_format: messages
 eval_split_size: 0.2
 
 output_dir: outputs/smoke-test
