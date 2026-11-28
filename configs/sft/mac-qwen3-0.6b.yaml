@@ -15,14 +15,9 @@ lora_dropout: 0.05
 lora_target_modules: all-linear
 
 datasets:
-  # Bactrian-X (Vietnamese split). Loaded from its raw file: the repo's loading script is not
-  # supported by datasets>=4.
-  - path: json
-    data_files: hf://datasets/MBZUAI/Bactrian-X/data/vi.json.gz
-    split: train
-    format: alpaca
+  # Create it first with: vietllm-prepare sft
+  - path: outputs/data/sft_bactrian_vi.jsonl
     max_samples: 2000
-conversation_format: messages
 eval_split_size: 0.05
 max_eval_samples: 100
 

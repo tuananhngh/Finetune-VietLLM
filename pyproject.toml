@@ -28,9 +28,7 @@ dependencies = [
 [project.optional-dependencies]
 # Experiment tracking.
 tracking = ["wandb>=0.31", "tensorboard>=2.21"]
-# DeepSpeed ZeRO (Linux only; built from source against the installed torch).
-deepspeed = ["deepspeed>=0.20; sys_platform == 'linux'"]
-# Benchmarks with lm-evaluation-harness (HF backend). The vLLM backend runs in its own env via `uvx`.
+# Benchmarks with lm-evaluation-harness.
 eval = ["lm-eval[hf,multilingual]>=0.4.13"]
 # PyTorch CUDA builds. PyPI's default Linux wheel is the newest torch built for CUDA 13.2 (driver >= 580).
 # Hosts with an older NVIDIA driver (535-570) use `--extra cu126`, which pins torch 2.14 + CUDA 12.6.
@@ -43,6 +41,8 @@ vietllm-dpo = "vietllm.train_dpo:main"
 vietllm-merge = "vietllm.merge:main"
 vietllm-chat = "vietllm.inference:main"
 vietllm-eval = "vietllm.evaluate:main"
+vietllm-prepare = "vietllm.prepare_data:main"
+vietllm-drift = "vietllm.drift:main"
 
 [dependency-groups]
 dev = ["pytest>=9.2", "ruff>=0.17", "mypy>=2.4"]
@@ -53,9 +53,6 @@ dev = ["pytest>=9.2", "ruff>=0.17", "mypy>=2.4"]
 [tool.uv]
 default-groups = ["dev"]
 conflicts = [[{ extra = "cu126" }, { extra = "cu132" }]]
-
-[tool.uv.extra-build-dependencies]
-deepspeed = [{ requirement = "torch", match-runtime = true }]
 
 [tool.uv.sources]
 torch = [

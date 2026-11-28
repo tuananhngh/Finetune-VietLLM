@@ -18,9 +18,6 @@ def test_sft_configs_parse(path):
         (ModelConfig, SFTConfig, DataArguments, RunArguments), ["--config", str(path)]
     )
     assert model.model_name_or_path and specs
-    assert data.conversation_format in {"messages", "prompt_completion"}
-    if data.conversation_format == "prompt_completion":
-        assert not train.assistant_only_loss
 
 
 @pytest.mark.parametrize("path", DPO_CONFIGS, ids=lambda p: p.name)
@@ -28,7 +25,7 @@ def test_dpo_configs_parse(path):
     model, train, data, run, specs = parse_args(
         (ModelConfig, DPOConfig, DataArguments, RunArguments), ["--config", str(path)]
     )
-    assert all(s.format == "preference" for s in specs)
+    assert model.model_name_or_path and specs
 
 
 def test_cli_overrides_yaml():

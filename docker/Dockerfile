@@ -1,4 +1,4 @@
-# Training image for vietllm. Works on RunPod, Lambda, Vast.ai, GCP, AWS, Azure, k8s…
+# Training image for vietllm on RunPod.
 #
 #   docker build --platform linux/amd64 -f docker/Dockerfile -t <registry>/vietllm:latest .
 #   docker build ... --build-arg TORCH_EXTRA=cu132 -t <registry>/vietllm:cu132 .   # NVIDIA driver >= 580
@@ -18,6 +18,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     UV_COMPILE_BYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_NO_SYNC=1 \
     TORCH_EXTRA=${TORCH_EXTRA} \
     PATH=/opt/venv/bin:$PATH \
     HF_HOME=/workspace/.cache/huggingface \
@@ -27,6 +28,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         git git-lfs openssh-server tmux htop build-essential \
     && rm -rf /var/lib/apt/lists/*
 
+# `just` runs the pipeline recipes from the justfile inside the pod.
+RUN curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \
+    | bash -s -- --tag 1.40.0 --to /usr/local/bin
+
 WORKDIR /opt/vietllm
 
 # 1) dependencies only (cached unless pyproject.toml / uv.lock change)
@@ -34,12 +39,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --frozen --no-dev --no-install-project \
-        --extra tracking --extra deepspeed --extra "${TORCH_EXTRA}"
+        --extra tracking --extra eval --extra "${TORCH_EXTRA}"
 
 # 2) the project itself
 COPY . .
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --extra tracking --extra deepspeed --extra "${TORCH_EXTRA}"
+    uv sync --frozen --no-dev --extra tracking --extra eval --extra "${TORCH_EXTRA}"
 
 WORKDIR /workspace
 ENTRYPOINT ["bash", "/opt/vietllm/cloud/entrypoint.sh"]

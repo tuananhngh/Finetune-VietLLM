@@ -35,10 +35,8 @@ def main() -> None:
         "--image", default=os.environ.get("VIETLLM_IMAGE"), help="Docker image built from docker/Dockerfile"
     )
     p.add_argument("--gpu", default="NVIDIA GeForce RTX 4090", help="RunPod gpu_type_id")
-    p.add_argument("--gpu-count", type=int, default=1)
     p.add_argument("--cloud-type", choices=["SECURE", "COMMUNITY", "ALL"], default="SECURE")
     p.add_argument("--config", default=None, help="Run config; omit for an idle pod you SSH into")
-    p.add_argument("--accel-config", default=None)
     p.add_argument(
         "--torch-extra",
         default=None,
@@ -73,8 +71,6 @@ def main() -> None:
             env[key] = os.environ[key]
     if args.config:
         env["CONFIG"] = args.config
-    if args.accel_config:
-        env["ACCEL_CONFIG"] = args.accel_config
     if args.torch_extra:
         env["TORCH_EXTRA"] = args.torch_extra
     if args.extra_args:
@@ -84,7 +80,7 @@ def main() -> None:
         name=args.name,
         image_name=args.image,
         gpu_type_id=args.gpu,
-        gpu_count=args.gpu_count,
+        gpu_count=1,
         cloud_type=args.cloud_type,
         support_public_ip=True,
         start_ssh=True,
@@ -93,7 +89,7 @@ def main() -> None:
         volume_mount_path="/workspace",
         network_volume_id=args.network_volume_id,
         data_center_id=args.data_center_id,
-        ports="22/tcp,8000/http,6006/http",
+        ports="22/tcp,6006/http",
         env=env,
     )
     pod_id = pod["id"]

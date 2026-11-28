@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
-# Container / VM entrypoint, cloud-agnostic (RunPod, Vast.ai, Lambda, GCP, AWS, k8s, bare metal).
+# Container entrypoint for RunPod pods (also works with a plain `docker run`).
 #
 # Environment variables:
 #   CONFIG          run config to train, e.g. configs/sft/qwen3-8b-qlora-bactrian.yaml
 #                   (unset -> no training, the container just stays up for SSH / Jupyter / manual work)
-#   ACCEL_CONFIG    accelerate config for multi-GPU (default: DDP when >1 GPU)
 #   EXTRA_ARGS      extra CLI overrides, e.g. "--max_steps 100 --push_to_hub true --hub_model_id me/model"
 #   HF_TOKEN        Hugging Face token (gated models, push_to_hub)
 #   WANDB_API_KEY   Weights & Biases key (otherwise W&B logs offline)
 #   WORKSPACE       persistent volume mount (default /workspace) – outputs + HF cache live here
-#   AUTO_STOP       "true" -> stop the RunPod pod when training ends (saves money); ignored elsewhere
+#   AUTO_STOP       "true" -> stop the RunPod pod when training ends (saves money)
 #   TORCH_EXTRA     torch CUDA build when installing on a stock image: cu126 (default) | cu132
 #   PUBLIC_KEY      SSH public key to authorise (RunPod sets this automatically from your account)
 set -uo pipefail
@@ -52,14 +51,14 @@ nvidia-smi || echo "!!! no NVIDIA GPU visible"
 
 if [[ -z "${CONFIG:-}" ]]; then
   echo ">>> CONFIG not set: container idle. Connect via SSH / web terminal and run e.g."
-  echo "    cd $REPO_DIR && bash scripts/train.sh configs/sft/qwen3-8b-qlora-bactrian.yaml"
+  echo "    cd $REPO_DIR && uv run --no-sync vietllm-prepare sft && bash scripts/train.sh configs/sft/qwen3-8b-qlora-bactrian.yaml"
   exec sleep infinity
 fi
 
 LOG="$WORKSPACE/outputs/train-$(date +%Y%m%d-%H%M%S).log"
 echo ">>> training $CONFIG, log: $LOG"
 # shellcheck disable=SC2086
-bash scripts/train.sh "$CONFIG" "${ACCEL_CONFIG:-}" ${EXTRA_ARGS:-} 2>&1 | tee "$LOG"
+bash scripts/train.sh "$CONFIG" ${EXTRA_ARGS:-} 2>&1 | tee "$LOG"
 STATUS=${PIPESTATUS[0]}
 echo ">>> training finished with status $STATUS"
 

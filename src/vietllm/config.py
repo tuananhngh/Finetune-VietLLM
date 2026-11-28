@@ -4,10 +4,10 @@ A config file is a flat mapping of fields from these dataclasses:
 
 * ``trl.ModelConfig``            – base model, dtype, LoRA / QLoRA / DoRA settings
 * ``trl.SFTConfig`` / ``DPOConfig`` – every ``transformers.TrainingArguments`` field plus TRL extras
-* :class:`DataArguments`         – Vietnamese data pipeline options
+* :class:`DataArguments`         – data options (system prompt, eval split, ...)
 * :class:`RunArguments`          – resume / merge / export behaviour
 
-plus one special key, ``datasets``: a list of :class:`DatasetSpec` mappings (the data mixture).
+plus one special key, ``datasets``: a list of :class:`DatasetSpec` mappings.
 Any scalar field can be overridden on the CLI, e.g. ``--learning_rate 1e-4 --max_steps 50``.
 """
 
@@ -27,37 +27,32 @@ DEFAULT_SYSTEM_PROMPT = (
     "và không chia sẻ thông tin sai lệch."
 )
 
-SUPPORTED_FORMATS = ("auto", "alpaca", "sharegpt", "messages", "prompt_response", "preference")
+LOCAL_SUFFIXES = {".json", ".jsonl", ".csv", ".parquet"}
 
 
 @dataclass
 class DatasetSpec:
-    """One entry of the ``datasets`` mixture in a YAML config."""
+    """One entry of the ``datasets`` list in a YAML config.
+
+    SFT rows need a ``messages`` column. DPO rows need ``prompt``, ``chosen`` and ``rejected`` columns.
+    """
 
     path: str
-    """Hub dataset id (``MBZUAI/Bactrian-X``), a loader name (``json``) or a local file / directory."""
-    name: str | None = None
-    """Dataset config / subset, e.g. ``vi`` for Bactrian-X."""
+    """A local file (``outputs/data/sft_bactrian_vi.jsonl``), a loader name (``json``) or a Hub dataset id."""
     split: str = "train"
     data_files: str | list[str] | None = None
-    revision: str | None = None
-    format: str = "auto"
-    """One of ``auto, alpaca, sharegpt, messages, prompt_response, preference``."""
-    columns: dict[str, str] | None = None
-    """Rename columns before formatting, ``{source_name: expected_name}``."""
     max_samples: int | None = None
-    """Keep at most this many rows (after shuffling) – the simplest way to weight a mixture."""
+    """Keep at most this many rows (after shuffling)."""
     system_prompt: str | None = None
     """Per-dataset system prompt; overrides ``DataArguments.system_prompt``."""
 
     def __post_init__(self) -> None:
-        if self.format not in SUPPORTED_FORMATS:
-            raise ValueError(f"Unknown dataset format {self.format!r}; expected one of {SUPPORTED_FORMATS}")
-        # A bare local file path is loaded with the matching builder.
         p = Path(self.path)
-        if self.data_files is None and p.suffix in {".json", ".jsonl", ".csv", ".parquet"} and p.exists():
-            self.data_files = str(p)
-            self.path = {".jsonl": "json"}.get(p.suffix, p.suffix.lstrip("."))
+        if self.data_files is not None or p.suffix not in LOCAL_SUFFIXES:
+            return
+        # A bare local file path is loaded with the matching builder.
+        self.data_files = str(p)
+        self.path = {".jsonl": "json"}.get(p.suffix, p.suffix.lstrip("."))
 
 
 @dataclass
@@ -70,15 +65,6 @@ class DataArguments:
         default=0.02, metadata={"help": "Fraction of the mixture held out for evaluation (0 disables eval)."}
     )
     max_eval_samples: int | None = field(default=500, metadata={"help": "Cap on held-out eval rows."})
-    conversation_format: str = field(
-        default="messages",
-        metadata={
-            "help": "SFT only. 'messages': full multi-turn conversations, use with assistant_only_loss=true "
-            "(needs a TRL-supported chat template: Qwen, Llama 3, Gemma, Phi, Mistral…). "
-            "'prompt_completion': last assistant turn is the completion, works with ANY chat template "
-            "(e.g. Vistral) and is trained with completion_only_loss."
-        },
-    )
     deduplicate: bool = field(default=True, metadata={"help": "Drop exact duplicate conversations."})
     min_response_chars: int = field(default=2, metadata={"help": "Drop rows whose answer is shorter."})
     preprocessing_num_workers: int | None = field(default=None)

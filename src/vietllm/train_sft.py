@@ -1,9 +1,7 @@
 """Supervised fine-tuning entry point.
 
-Single GPU:   python -m vietllm.train_sft --config configs/sft/qwen3-8b-qlora-bactrian.yaml
-Multi GPU:    accelerate launch --config_file configs/accelerate/multi_gpu.yaml \
-                  -m vietllm.train_sft --config configs/sft/qwen3-8b-lora-mix.yaml
-Override:     ... --learning_rate 1e-4 --max_steps 200 --output_dir outputs/test
+python -m vietllm.train_sft --config configs/sft/qwen3-8b-qlora-bactrian.yaml
+... --learning_rate 1e-4 --max_steps 200 --output_dir outputs/test     # CLI overrides
 """
 
 from __future__ import annotations
@@ -34,12 +32,6 @@ def main(argv: list[str] | None = None) -> None:
     )
     state = PartialState()
     setup_logging(state.is_main_process)
-
-    if data_args.conversation_format == "prompt_completion" and training_args.assistant_only_loss:
-        raise ValueError(
-            "Use completion_only_loss (default) with conversation_format=prompt_completion, "
-            "not assistant_only_loss"
-        )
 
     tokenizer = load_tokenizer(model_args, training_args.trust_remote_code)
     if tokenizer.chat_template is None and training_args.chat_template_path is None:
